@@ -11,7 +11,10 @@ if TYPE_CHECKING:  # 타입 힌트에만 필요하다. 실행 중에는 import�
 
 
 def topological_order(commits: Mapping[str, Commit], children: Mapping[str, list[str]]) -> list[str]:
-    """Kahn 알고리즘: 모든 부모가 나온 커밋만 다음에 내보낸다. O(V + E)."""
+    """Kahn 알고리즘: 모든 부모가 나온 커밋만 다음에 내보낸다. O(V + E).
+
+    내보낼 수 있는 커밋이 여러 개면 먼저 준비된 것부터(FIFO), 함께 준비되면 만든 순서로 고른다.
+    """
     # 각 커밋이 아직 기다리는 부모 수
     waiting = {h: len(c.parents) for h, c in commits.items()}
     queue = deque(h for h, count in waiting.items() if count == 0)
